@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hình ảnh xe miễn kiểm định_Chi nhánh Đăng kiểm XCG số 84-01V</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font chữ Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Thẻ style động để cập nhật hướng giấy @page A4 Portrait / Landscape khi nhấn Print -->
+    <style id="dynamic-page-style">
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+    </style>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0; /* Nền xám dịu làm nổi bật tờ giấy A4 trắng */
+        }
+
+        /* Hiệu ứng khi kéo thả file vào khung */
+        .drag-active {
+            background-color: #eff6ff !important;
+            border-color: #2563eb !important;
+            border-style: dashed !important;
+        }
+
+        /* Mô phỏng trang giấy A4 thực tế trên màn hình */
+        .a4-sheet {
+            background-color: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s ease;
+        }
+
+        /* Tỷ lệ A4 Ngang (297mm x 210mm) */
+        .a4-landscape {
+            width: 100%;
+            max-width: 1050px;
+            aspect-ratio: 297 / 210;
+        }
+
+        /* Tỷ lệ A4 Dọc (210mm x 297mm) */
+        .a4-portrait {
+            width: 100%;
+            max-width: 740px;
+            aspect-ratio: 210 / 297;
+        }
+
+        /* Kéo 2 khung hình nạp dữ liệu xuống cách mép trên 5cm */
+        .frames-container {
+            padding-top: 2cm;
+            align-items: flex-start;
+        }
+
+        /* Khoảng cách từ khung ảnh xuống nút Print và nút Xóa tất cả ảnh */
+        .actions-below-frames {
+            margin-top: 1cm;
+        }
+
+        /* Trên màn hình điện thoại nhỏ, bỏ ép cứng aspect-ratio tờ giấy để thao tác thoải mái */
+        @media (max-width: 640px) {
+            .a4-landscape, .a4-portrait {
+                aspect-ratio: auto;
+            }
+        }
+
+        /* Cấu hình tối ưu riêng cho chế độ In ấn chuẩn khổ giấy A4 */
+        @media print {
+            html, body {
+                width: 100% !important;
+                height: 100% !important;
+                background-color: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            /* Ẩn toàn bộ thanh công cụ, thông báo, hướng dẫn */
+            .no-print {
+                display: none !important;
+            }
+
+            /* Vùng chứa trang giấy A4 chiếm trọn vùng in của khổ giấy A4 */
+            .print-wrapper {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: 100% !important;
+                aspect-ratio: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                border-radius: 0 !important;
+                background: #ffffff !important;
+            }
+
+            /* Giữ nguyên khoảng cách padding-top: 5cm cho 2 khung hình khi in */
+            .frames-container {
+                padding-top: 5cm !important;
+                margin-top: 0 !important;
+                margin-bottom: 0 !important;
+                align-items: flex-start !important;
+                flex: none !important;
+            }
+
+            /* Giữ nguyên bố cục 2 khung nằm ngang cạnh nhau đúng khoảng cách 16px */
+            .frames-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 16px !important;
+                width: 100% !important;
+            }
+
+            /* Bỏ viền khung khi in để chỉ hiển thị hình ảnh */
+            .image-frame {
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background-color: transparent !important;
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            /* Ẩn chữ "nạp hình 1 / 2" nếu khung đó chưa có ảnh khi in */
+            .empty-placeholder {
+                opacity: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start sm:justify-center p-3 sm:p-6 text-slate-800">
+
+    <!-- Thanh tiêu đề & Tùy chỉnh hướng giấy A4 + Tỷ lệ khung (Sẽ ẩn khi nhấn Print) -->
+    <header class="no-print w-full max-w-[740px] mb-5 flex flex-col lg:flex-row items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl shadow-sm border border-slate-300">
+        <div class="text-center lg:text-left">
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 flex items-center justify-center lg:justify-start gap-2">
+                <svg class="w-5 h-5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Nạp Hình Giấy A4
+            </h1>
+            <p class="text-xs text-slate-500 mt-0.5">Nhấn vào từng khung hoặc kéo thả ảnh từ máy tính. Tờ giấy bên dưới mô phỏng đúng tỷ lệ A4 dọc khi in.</p>
+        </div>
+
+        <!-- Cụm nút điều khiển hướng giấy A4 và tỷ lệ khung -->
+        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <!-- Chọn hướng giấy A4 -->
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                <span class="text-xs font-medium text-slate-600 px-1.5">Khổ A4:</span>
+                <button type="button" onclick="setPaperOrientation('landscape')" id="orient-landscape" class="px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2"></rect></svg>
+                    A4 Ngang
+                </button>
+                <button type="button" onclick="setPaperOrientation('portrait')" id="orient-portrait" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" stroke-width="2"></rect></svg>
+                    A4 Dọc
+                </button>
+            </div>
+
+            <!-- Chọn tỷ lệ khung hình -->
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                <span class="text-xs font-medium text-slate-600 px-1.5">Khung:</span>
+                <button type="button" onclick="setAspectRatio('aspect-[4/3]')" id="ratio-4-3" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer">
+                    4:3
+                </button>
+                <button type="button" onclick="setAspectRatio('aspect-[16/10]')" id="ratio-16-10" class="px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    16:10
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tờ giấy A4 dọc mô phỏng trực quan trên màn hình (Giữ nguyên bố cục khi In) -->
+    <main id="a4-paper" class="print-wrapper a4-sheet a4-portrait relative flex flex-col justify-between px-6 sm:px-10 md:px-12 pb-6 sm:pb-10 md:pb-12 pt-0 rounded-sm border border-slate-300">
+        
+        <!-- Nhãn góc nhỏ báo kích thước giấy A4 (Ẩn khi in) -->
+        <div id="paper-badge" class="no-print absolute top-2.5 right-3 text-[11px] font-medium text-slate-400 select-none">
+            Khổ giấy: A4 Dọc (210 × 297 mm)
+        </div>
+
+        <!-- Vùng chứa 2 khung hình chữ nhật nằm ngang cạnh nhau (padding-top: 5cm) -->
+        <div class="frames-container flex-1 flex flex-col items-center w-full">
+            <div class="frames-grid grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
+                
+                <!-- KHUNG HÌNH 1 -->
+                <div class="flex flex-col">
+                    <div id="frame-1" 
+                         onclick="triggerUpload(1)"
+                         ondragover="handleDragOver(event, 1)"
+                         ondragleave="handleDragLeave(event, 1)"
+                         ondrop="handleDrop(event, 1)"
+                         class="image-frame group relative w-full aspect-[4/3] border-[3px] border-black bg-white flex items-center justify-center overflow-hidden cursor-pointer transition-colors hover:bg-slate-50 select-none">
+                        
+                        <!-- Input chọn file ẩn -->
+                        <input type="file" id="input-1" accept="image/*" class="hidden" onchange="handleFileSelect(event, 1)">
+
+                        <!-- Nội dung mặc định khi chưa có ảnh -->
+                        <div id="placeholder-1" class="empty-placeholder flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+                            <span class="text-xl sm:text-2xl font-serif text-black tracking-normal">Nạp hình 1</span>
+                            <span class="no-print text-xs text-slate-400 mt-2 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                Nhấn chọn hoặc kéo thả ảnh
+                            </span>
+                        </div>
+
+                        <!-- Thẻ img hiển thị ảnh đã nạp (tự động co giãn vừa vặn 100% khung) -->
+                        <img id="preview-1" src="" alt="Hình 1" class="hidden w-full h-full object-contain transition-all duration-200">
+
+                        <!-- Thanh công cụ nổi khi di chuột vào ảnh (Ẩn hoàn toàn khi in) -->
+                        <div id="controls-1" onclick="event.stopPropagation()" class="no-print hidden absolute top-2 right-2 flex items-center gap-1.5 bg-slate-900/85 backdrop-blur-sm p-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <!-- Nút chuyển đổi Vừa khung (Contain) / Lấp đầy khung (Cover) -->
+                            <button type="button" onclick="toggleFit(1)" id="fit-btn-1" title="Chuyển đổi: Vừa khung (Contain) / Lấp đầy khung (Cover)" class="px-2 py-1 text-xs font-medium text-white bg-slate-700 hover:bg-blue-600 rounded transition flex items-center gap-1 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                                <span id="fit-label-1">Vừa khung</span>
+                            </button>
+                            <!-- Nút Đổi ảnh -->
+                            <button type="button" onclick="triggerUpload(1)" title="Đổi ảnh khác" class="px-2 py-1 text-xs font-medium text-white bg-slate-700 hover:bg-emerald-600 rounded transition flex items-center gap-1 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                <span>Đổi ảnh</span>
+                            </button>
+                            <!-- Nút Xóa ảnh -->
+                            <button type="button" onclick="removeImage(1)" title="Xóa ảnh" class="p-1.5 text-white bg-slate-700 hover:bg-rose-600 rounded transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHUNG HÌNH 2 -->
+                <div class="flex flex-col">
+                    <div id="frame-2" 
+                         onclick="triggerUpload(2)"
+                         ondragover="handleDragOver(event, 2)"
+                         ondragleave="handleDragLeave(event, 2)"
+                         ondrop="handleDrop(event, 2)"
+                         class="image-frame group relative w-full aspect-[4/3] border-[3px] border-black bg-white flex items-center justify-center overflow-hidden cursor-pointer transition-colors hover:bg-slate-50 select-none">
+                        
+                        <!-- Input chọn file ẩn -->
+                        <input type="file" id="input-2" accept="image/*" class="hidden" onchange="handleFileSelect(event, 2)">
+
+                        <!-- Nội dung mặc định khi chưa có ảnh -->
+                        <div id="placeholder-2" class="empty-placeholder flex flex-col items-center justify-center p-4 text-center pointer-events-none">
+                            <span class="text-xl sm:text-2xl font-serif text-black tracking-normal">Nạp hình 2</span>
+                            <span class="no-print text-xs text-slate-400 mt-2 flex items-center gap-1">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                Nhấn chọn hoặc kéo thả ảnh
+                            </span>
+                        </div>
+
+                        <!-- Thẻ img hiển thị ảnh đã nạp (tự động co giãn vừa vặn 100% khung) -->
+                        <img id="preview-2" src="" alt="Hình 2" class="hidden w-full h-full object-contain transition-all duration-200">
+
+                        <!-- Thanh công cụ nổi khi di chuột vào ảnh (Ẩn hoàn toàn khi in) -->
+                        <div id="controls-2" onclick="event.stopPropagation()" class="no-print hidden absolute top-2 right-2 flex items-center gap-1.5 bg-slate-900/85 backdrop-blur-sm p-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <!-- Nút chuyển đổi Vừa khung (Contain) / Lấp đầy khung (Cover) -->
+                            <button type="button" onclick="toggleFit(2)" id="fit-btn-2" title="Chuyển đổi: Vừa khung (Contain) / Lấp đầy khung (Cover)" class="px-2 py-1 text-xs font-medium text-white bg-slate-700 hover:bg-blue-600 rounded transition flex items-center gap-1 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+                                <span id="fit-label-2">Vừa khung</span>
+                            </button>
+                            <!-- Nút Đổi ảnh -->
+                            <button type="button" onclick="triggerUpload(2)" title="Đổi ảnh khác" class="px-2 py-1 text-xs font-medium text-white bg-slate-700 hover:bg-emerald-600 rounded transition flex items-center gap-1 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                <span>Đổi ảnh</span>
+                            </button>
+                            <!-- Nút Xóa ảnh -->
+                            <button type="button" onclick="removeImage(2)" title="Xóa ảnh" class="p-1.5 text-white bg-slate-700 hover:bg-rose-600 rounded transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Khu vực nút Print và nút Xóa tất cả ảnh kế bên nằm dưới khung ảnh 1cm (Ẩn khi in) -->
+            <div class="actions-below-frames no-print pb-1 w-full flex flex-wrap items-center justify-center sm:justify-start sm:pl-[22%] gap-3">
+                <button type="button" 
+                        onclick="printDocument()" 
+                        class="w-44 h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Print</span>
+                </button>
+
+                <button type="button" 
+                        onclick="clearAllImages()" 
+                        id="clear-all-btn"
+                        class="w-44 h-11 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold shadow-sm hover:shadow-md active:scale-95 transition-all duration-150 flex items-center justify-center cursor-pointer">
+                    Xóa tất cả ảnh
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Hộp thông báo trạng thái (Toast message thay thế alert) -->
+    <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+            <span id="toast-icon">ℹ️</span>
+            <span id="toast-message">Thông báo</span>
+        </div>
+    </div>
+
+    <script>
+        // Lưu trữ trạng thái object-fit của từng khung ('contain' hoặc 'cover')
+        const frameFitState = {
+            1: 'contain',
+            2: 'contain'
+        };
+
+        // Lưu trữ Object URL để giải phóng bộ nhớ khi thay đổi/xóa ảnh
+        const imageUrls = {
+            1: null,
+            2: null
+        };
+
+        // Lưu trữ hướng giấy A4 hiện tại (mặc định 'portrait')
+        let currentOrientation = 'portrait';
+
+        /**
+         * Chuyển đổi hướng giấy A4 (Ngang / Dọc) và cập nhật động quy tắc @page khi in
+         */
+        function setPaperOrientation(orientation) {
+            currentOrientation = orientation;
+            const paper = document.getElementById('a4-paper');
+            const badge = document.getElementById('paper-badge');
+            const dynamicPageStyle = document.getElementById('dynamic-page-style');
+            const btnLandscape = document.getElementById('orient-landscape');
+            const btnPortrait = document.getElementById('orient-portrait');
+
+            if (orientation === 'landscape') {
+                paper.classList.remove('a4-portrait');
+                paper.classList.add('a4-landscape');
+                badge.textContent = 'Khổ giấy: A4 Ngang (297 × 210 mm)';
+
+                btnLandscape.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1';
+                btnPortrait.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1';
+
+                dynamicPageStyle.textContent = `
+                    @page {
+                        size: A4 landscape;
+                        margin: 10mm;
+                    }
+                `;
+                showToast('Đã chuyển sang khổ giấy A4 Ngang (297 × 210 mm)', '📄');
+            } else {
+                paper.classList.remove('a4-landscape');
+                paper.classList.add('a4-portrait');
+                badge.textContent = 'Khổ giấy: A4 Dọc (210 × 297 mm)';
+
+                btnPortrait.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition cursor-pointer flex items-center gap-1';
+                btnLandscape.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1';
+
+                dynamicPageStyle.textContent = `
+                    @page {
+                        size: A4 portrait;
+                        margin: 10mm;
+                    }
+                `;
+                showToast('Đã chuyển sang khổ giấy A4 Dọc (210 × 297 mm)', '📄');
+            }
+        }
+
+        /**
+         * Hiển thị thông báo nhỏ ở góc màn hình (không dùng alert)
+         */
+        function showToast(message, icon = 'ℹ️') {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.textContent = icon;
+
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * Kích hoạt hộp thoại chọn tệp từ ổ cứng
+         */
+        function triggerUpload(frameId) {
+            const input = document.getElementById(`input-${frameId}`);
+            if (input) {
+                input.click();
+            }
+        }
+
+        /**
+         * Xử lý khi người dùng chọn tệp từ hộp thoại
+         */
+        function handleFileSelect(event, frameId) {
+            const file = event.target.files[0];
+            if (file) {
+                loadImageToFrame(file, frameId);
+            }
+            // Đặt lại value để có thể chọn lại cùng 1 file nếu người dùng vừa xóa
+            event.target.value = '';
+        }
+
+        /**
+         * Xử lý hiệu ứng kéo file vào khung
+         */
+        function handleDragOver(event, frameId) {
+            event.preventDefault();
+            event.stopPropagation();
+            const frame = document.getElementById(`frame-${frameId}`);
+            frame.classList.add('drag-active');
+        }
+
+        /**
+         * Xử lý khi kéo file rời khỏi khung
+         */
+        function handleDragLeave(event, frameId) {
+            event.preventDefault();
+            event.stopPropagation();
+            const frame = document.getElementById(`frame-${frameId}`);
+            frame.classList.remove('drag-active');
+        }
+
+        /**
+         * Xử lý khi thả file vào khung
+         */
+        function handleDrop(event, frameId) {
+            event.preventDefault();
+            event.stopPropagation();
+            const frame = document.getElementById(`frame-${frameId}`);
+            frame.classList.remove('drag-active');
+
+            const files = event.dataTransfer.files;
+            if (files && files.length > 0) {
+                loadImageToFrame(files[0], frameId);
+            }
+        }
+
+        /**
+         * Nạp tệp hình ảnh vào khung và tự động căn chỉnh kích thước vừa vặn
+         */
+        function loadImageToFrame(file, frameId) {
+            try {
+                // Kiểm tra định dạng hình ảnh
+                if (!file.type.startsWith('image/')) {
+                    showToast('Vui lòng chỉ chọn tệp hình ảnh (JPG, PNG, WEBP, GIF...)', '⚠️');
+                    return;
+                }
+
+                // Giải phóng URL cũ nếu có
+                if (imageUrls[frameId]) {
+                    URL.revokeObjectURL(imageUrls[frameId]);
+                }
+
+                const objectUrl = URL.createObjectURL(file);
+                imageUrls[frameId] = objectUrl;
+
+                const previewImg = document.getElementById(`preview-${frameId}`);
+                const placeholder = document.getElementById(`placeholder-${frameId}`);
+                const controls = document.getElementById(`controls-${frameId}`);
+
+                previewImg.src = objectUrl;
+                previewImg.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                controls.classList.remove('hidden');
+
+                updateClearAllVisibility();
+                showToast(`Đã nạp ảnh vào khung ${frameId}`, '✅');
+            } catch (error) {
+                console.error('Lỗi khi nạp ảnh:', error);
+                showToast('Có lỗi xảy ra khi đọc tệp hình ảnh.', '❌');
+            }
+        }
+
+        /**
+         * Chuyển đổi chế độ hiển thị ảnh: Vừa trọn khung (object-contain) hoặc Lấp đầy khung (object-cover)
+         */
+        function toggleFit(frameId) {
+            const previewImg = document.getElementById(`preview-${frameId}`);
+            const fitLabel = document.getElementById(`fit-label-${frameId}`);
+
+            if (frameFitState[frameId] === 'contain') {
+                frameFitState[frameId] = 'cover';
+                previewImg.classList.remove('object-contain');
+                previewImg.classList.add('object-cover');
+                fitLabel.textContent = 'Lấp đầy';
+                showToast(`Khung ${frameId}: Chế độ lấp đầy khung hình`);
+            } else {
+                frameFitState[frameId] = 'contain';
+                previewImg.classList.remove('object-cover');
+                previewImg.classList.add('object-contain');
+                fitLabel.textContent = 'Vừa khung';
+                showToast(`Khung ${frameId}: Chế độ hiển thị trọn vẹn ảnh`);
+            }
+        }
+
+        /**
+         * Xóa hình ảnh khỏi một khung cụ thể
+         */
+        function removeImage(frameId) {
+            if (imageUrls[frameId]) {
+                URL.revokeObjectURL(imageUrls[frameId]);
+                imageUrls[frameId] = null;
+            }
+
+            const previewImg = document.getElementById(`preview-${frameId}`);
+            const placeholder = document.getElementById(`placeholder-${frameId}`);
+            const controls = document.getElementById(`controls-${frameId}`);
+
+            previewImg.src = '';
+            previewImg.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            controls.classList.add('hidden');
+
+            updateClearAllVisibility();
+            showToast(`Đã xóa ảnh khỏi khung ${frameId}`, '🗑️');
+        }
+
+        /**
+         * Xóa toàn bộ ảnh ở cả 2 khung
+         */
+        function clearAllImages() {
+            if (!imageUrls[1] && !imageUrls[2]) {
+                showToast('Chưa có ảnh nào trong 2 khung hình', 'ℹ️');
+                return;
+            }
+            if (imageUrls[1]) removeImage(1);
+            if (imageUrls[2]) removeImage(2);
+            showToast('Đã làm trống cả 2 khung hình', '🧹');
+        }
+
+        /**
+         * Cập nhật trạng thái nút "Xóa tất cả ảnh"
+         */
+        function updateClearAllVisibility() {
+            const clearAllBtn = document.getElementById('clear-all-btn');
+            if (imageUrls[1] || imageUrls[2]) {
+                clearAllBtn.classList.remove('opacity-60');
+            } else {
+                clearAllBtn.classList.add('opacity-60');
+            }
+        }
+
+        /**
+         * Thay đổi tỷ lệ khung hình chữ nhật (4:3 hoặc 16:10) cho cả 2 khung
+         */
+        function setAspectRatio(ratioClass) {
+            const frame1 = document.getElementById('frame-1');
+            const frame2 = document.getElementById('frame-2');
+            const btn43 = document.getElementById('ratio-4-3');
+            const btn1610 = document.getElementById('ratio-16-10');
+
+            // Xóa các class tỷ lệ cũ
+            frame1.classList.remove('aspect-[4/3]', 'aspect-[16/10]');
+            frame2.classList.remove('aspect-[4/3]', 'aspect-[16/10]');
+
+            // Áp dụng tỷ lệ mới
+            frame1.classList.add(ratioClass);
+            frame2.classList.add(ratioClass);
+
+            // Cập nhật giao diện nút chọn
+            if (ratioClass === 'aspect-[4/3]') {
+                btn43.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer';
+                btn1610.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            } else {
+                btn1610.className = 'px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer';
+                btn43.className = 'px-2.5 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+        }
+
+        /**
+         * Gọi lệnh in trang (window.print) chuẩn khổ giấy A4
+         */
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
